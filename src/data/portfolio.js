@@ -119,6 +119,7 @@ export const data = {
     { name: "Whispering Pines", category: "Documentary", type: "film", url: "https://www.youtube.com/watch?v=voQ7brhu1SA" },
     { name: "Fall of Dhaka", category: "Documentary", type: "film", url: "https://drive.google.com/file/d/1bUTal6YHx4E-i-4ZaJ2tgKku8yz8Olxf/view" },
     { name: "Green Pakistan Campaign", category: "Digital Media Campaign", type: "social", url: "https://www.youtube.com/playlist?list=PLolZZhO6v0__iZjG2Fcn3Vp2q7FFt5ReN" },
+    { name: "Parvaz Foundation", category: "Social Media Campaign", type: "social", description: "Videography, planning, SEO, and pre- and post-production" },
   ],
 
   education: [
