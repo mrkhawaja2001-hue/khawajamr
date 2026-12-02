@@ -440,3 +440,23 @@ a.proj-card { text-decoration: none; color: inherit; cursor: pointer; }
 .blog-article-body{font-size:16px;color:var(--muted);line-height:2;margin-bottom:48px}
 .blog-article-body p{margin:0 0 26px}
 @media(max-width:700px){.blogs-heading{display:block}.blogs-heading .sec-title{margin-bottom:24px}.blog-page-content,.blog-article{padding:65px 24px 90px}}
+
+/* Standalone pages align with the full-width main navigation */
+.parvaz-content,
+.blog-page-content,
+.blog-article {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 60px;
+  padding-right: 60px;
+}
+@media (max-width: 960px) {
+  .parvaz-content,
+  .blog-page-content,
+  .blog-article {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
