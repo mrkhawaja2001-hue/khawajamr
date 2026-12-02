@@ -58,7 +58,7 @@ export const data = {
   ],
 
   software: [
-    "Adobe Premiere Pro", "Adobe Photoshop", "Adobe Illustrator",
+    "Adobe Premiere Pro", "DaVinci Resolve", "Adobe Photoshop", "Adobe Illustrator",
     "Adobe Lightroom", "OBS", "Canva", "WordPress",
     "Meta Business Suite", "YouTube Creator Studio",
     "TikTok Creator Studio", "Buffer",
