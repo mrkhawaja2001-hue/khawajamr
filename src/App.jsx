@@ -323,7 +323,7 @@ const TC = { film: "#e5481d", podcast: "#ff7a45", event: "#c73f18", social: "#ff
 const TI = { film: "🎬", podcast: "🎙️", event: "🎤", social: "📱" };
 const TL = { film: "Film", podcast: "Podcast", event: "Event", social: "Social" };
 
-function Projects() {
+function Projects({ onOpenProject }) {
   const [filter, setFilter] = useState("all");
   const [ref, inView] = useInView(0.1);
   const filtered = filter === "all" ? data.projects : data.projects.filter(p => p.type === filter);
@@ -365,7 +365,7 @@ function Projects() {
               {body}
             </a>
           ) : (
-            <div key={`${p.name}-${i}`} className="proj-card" style={delay}>
+            <div key={`${p.name}-${i}`} className="proj-card" style={delay} onClick={() => p.name === "Parvaz Foundation" && onOpenProject()} role={p.name === "Parvaz Foundation" ? "button" : undefined} tabIndex={p.name === "Parvaz Foundation" ? 0 : undefined}>
               {body}
             </div>
           );
@@ -510,8 +510,29 @@ function Footer() {
   );
 }
 
+function ParvazProjectPage({ onBack }) {
+ useEffect(() => { window.scrollTo(0,0); }, []);
+ return <div className="app parvaz-page">
+  <header className="parvaz-nav"><button onClick={onBack}>← Back to Portfolio</button><SignLogo size={40}/></header>
+  <main className="parvaz-content">
+   <div className="sec-label">Selected Project / Social Media Campaign</div><p className="parvaz-kicker">PROJECT 01</p>
+   <h1>Parvaz <span className="acc">Foundation</span></h1>
+   <p className="parvaz-intro">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.</p>
+   <div className="parvaz-rule"/>
+   <div className="parvaz-columns"><div><div className="parvaz-label">Project Focus</div><h2>Social Media<br/><span className="acc">Campaign</span></h2></div>
+    <div><div className="parvaz-label">My Contributions</div>{["Videography","Campaign Planning","Search Engine Optimization (SEO)","Pre-Production","Post-Production"].map((v,i)=><div className="parvaz-service" key={v}><span>0{i+1}</span>{v}</div>)}</div></div>
+   <section className="parvaz-copy"><div className="parvaz-label">About the Project</div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p><p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p></section>
+   <button className="btn btn--primary" onClick={onBack}>Back to All Projects ↗</button>
+  </main></div>;
+}
+
 export default function App() {
-  return (
+ const [parvazOpen,setParvazOpen]=useState(window.location.pathname==="/projects/parvaz-foundation");
+ useEffect(()=>{const pop=()=>setParvazOpen(window.location.pathname==="/projects/parvaz-foundation");window.addEventListener("popstate",pop);return()=>window.removeEventListener("popstate",pop);},[]);
+ const openParvaz=()=>{window.history.pushState({},"","/projects/parvaz-foundation");setParvazOpen(true);window.scrollTo(0,0);};
+ const backPortfolio=()=>{window.history.pushState({},"","/");setParvazOpen(false);window.scrollTo(0,0);};
+ if(parvazOpen)return <ParvazProjectPage onBack={backPortfolio}/>;
+ return (
     <div className="app">
       <Navbar />
       <Hero />
@@ -519,7 +540,7 @@ export default function App() {
       <About />
       <Skills />
       <Experience />
-      <Projects />
+      <Projects onOpenProject={openParvaz} />
       <Education />
       <Contact />
       <Footer />
