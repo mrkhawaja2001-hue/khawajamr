@@ -127,16 +127,16 @@ function CursorGlow() {
   return <div ref={ref} className="cursor-glow" />;
 }
 
-function Navbar({ onOpenBlogs }) {
+function Navbar({ onNavigateSection }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const links = ["About", "Skills", "Experience", "Projects", "Education", "Contact"];
+  const links = ["About", "Skills", "Experience", "Projects", "Blogs", "Education", "Contact"];
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 60);
     window.addEventListener("scroll", fn);
     return () => window.removeEventListener("scroll", fn);
   }, []);
-  const go = id => { document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: "smooth" }); setMenuOpen(false); };
+  const go = id => { if (onNavigateSection) onNavigateSection(id.toLowerCase()); else document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: "smooth" }); setMenuOpen(false); };
   return (
     <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
       <div className="navbar__logo" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
@@ -144,7 +144,6 @@ function Navbar({ onOpenBlogs }) {
       </div>
       <div className={`navbar__links ${menuOpen ? "open" : ""}`}>
         {links.map(l => <button key={l} className="navbar__link" onClick={() => go(l)}>{l}</button>)}
-        <button className="navbar__link" onClick={() => { setMenuOpen(false); onOpenBlogs(); }}>Blogs</button>
         <a href="mailto:khawaja.mr@hotmail.com" className="navbar__cta"><span className="dot-live" />Hire Me</a>
       </div>
       <button className={`hamburger ${menuOpen ? "active" : ""}`} onClick={() => setMenuOpen(!menuOpen)}>
@@ -532,27 +531,27 @@ function BlogsSection({ onRead, onAll }) {
 
 function BlogsPage({ onRead, onBack }) {
  useEffect(()=>{window.scrollTo(0,0);},[]);
- return <div className="app blog-page"><header className="parvaz-nav"><button onClick={onBack}>← Back to Portfolio</button><SignLogo size={40}/></header><main className="blog-page-content">
+ return <div className="app blog-page"><Navbar onNavigateSection={(id) => window.dispatchEvent(new CustomEvent("portfolio:navigate-section", { detail: id }))} /><main className="blog-page-content">
   <div className="sec-label">Journal / Articles</div><h1>Blogs & <span className="acc">Insights</span></h1><p className="blog-page-intro">Thoughts, experiences, and perspectives on media, production, and digital storytelling.</p>
   <div className="blogs-grid">{blogPosts.map(post=><BlogCard key={post.slug} post={post} onRead={onRead}/>)}</div>
- </main></div>;
+ </main><Footer/></div>;
 }
 
 function BlogArticlePage({ post, onBack }) {
  useEffect(()=>{window.scrollTo(0,0);},[post?.slug]);
  if(!post)return null;
- return <div className="app blog-page"><header className="parvaz-nav"><button onClick={onBack}>← Back to Blogs</button><SignLogo size={40}/></header><main className="blog-article">
+ return <div className="app blog-page"><Navbar onNavigateSection={(id) => window.dispatchEvent(new CustomEvent("portfolio:navigate-section", { detail: id }))} /><main className="blog-article">
   <div className="sec-label">{post.category} / Article</div><div className="blog-article-meta">{post.date} · 5 min read</div><h1>{post.title}</h1><p className="blog-article-lead">{post.excerpt}</p>
   <div className="blog-article-rule"/>
   <div className="blog-article-body">{post.body.map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div>
   <button className="btn btn--ghost" onClick={onBack}>← All Blogs</button>
- </main></div>;
+ </main><Footer/></div>;
 }
 
 function ParvazProjectPage({ onBack }) {
  useEffect(() => { window.scrollTo(0,0); }, []);
  return <div className="app parvaz-page">
-  <header className="parvaz-nav"><button onClick={onBack}>← Back to Portfolio</button><SignLogo size={40}/></header>
+  <Navbar onNavigateSection={(id) => window.dispatchEvent(new CustomEvent("portfolio:navigate-section", { detail: id }))} />
   <main className="parvaz-content">
    <div className="sec-label">Selected Project / Social Media Campaign</div><p className="parvaz-kicker">PROJECT 01</p>
    <h1>Parvaz <span className="acc">Foundation</span></h1>
@@ -562,7 +561,7 @@ function ParvazProjectPage({ onBack }) {
     <div><div className="parvaz-label">My Contributions</div>{["Videography","Campaign Planning","Search Engine Optimization (SEO)","Pre-Production","Post-Production"].map((v,i)=><div className="parvaz-service" key={v}><span>0{i+1}</span>{v}</div>)}</div></div>
    <section className="parvaz-copy"><div className="parvaz-label">About the Project</div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p><p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p></section>
    <button className="btn btn--primary" onClick={onBack}>Back to All Projects ↗</button>
-  </main></div>;
+  </main><Footer/></div>;
 }
 
 export default function App() {
@@ -571,9 +570,14 @@ export default function App() {
  const navigate=(path)=>{window.history.pushState({}, "", path);setRoute(path);window.scrollTo(0,0);};
  const backPortfolio=()=>navigate("/");
  const openBlogs=()=>navigate("/blogs");
+ const navigateHomeToSection=(id)=>{
+  if(window.location.pathname!=="/"){window.history.pushState({}, "", "/");setRoute("/");window.setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:"smooth"}),80);}
+  else document.getElementById(id)?.scrollIntoView({behavior:"smooth"});
+ };
+ useEffect(()=>{const handler=(event)=>navigateHomeToSection(event.detail);window.addEventListener("portfolio:navigate-section",handler);return()=>window.removeEventListener("portfolio:navigate-section",handler);},[route]);
  const openArticle=(slug)=>navigate("/blogs/"+slug);
  if(route==="/projects/parvaz-foundation")return <ParvazProjectPage onBack={backPortfolio}/>;
  if(route==="/blogs")return <BlogsPage onRead={openArticle} onBack={backPortfolio}/>;
  if(route.startsWith("/blogs/"))return <BlogArticlePage post={blogPosts.find(p=>route==="/blogs/"+p.slug)} onBack={openBlogs}/>;
- return <div className="app"><Navbar onOpenBlogs={openBlogs}/><Hero/><Stats/><About/><Skills/><Experience/><Projects onOpenProject={()=>navigate("/projects/parvaz-foundation")}/><BlogsSection onRead={openArticle} onAll={openBlogs}/><Education/><Contact/><Footer/></div>;
+ return <div className="app"><Navbar/><Hero/><Stats/><About/><Skills/><Experience/><Projects onOpenProject={()=>navigate("/projects/parvaz-foundation")}/><BlogsSection onRead={openArticle} onAll={openBlogs}/><Education/><Contact/><Footer/></div>;
 }
