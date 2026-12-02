@@ -127,7 +127,7 @@ function CursorGlow() {
   return <div ref={ref} className="cursor-glow" />;
 }
 
-function Navbar() {
+function Navbar({ onOpenBlogs }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const links = ["About", "Skills", "Experience", "Projects", "Education", "Contact"];
@@ -144,6 +144,7 @@ function Navbar() {
       </div>
       <div className={`navbar__links ${menuOpen ? "open" : ""}`}>
         {links.map(l => <button key={l} className="navbar__link" onClick={() => go(l)}>{l}</button>)}
+        <button className="navbar__link" onClick={() => { setMenuOpen(false); onOpenBlogs(); }}>Blogs</button>
         <a href="mailto:khawaja.mr@hotmail.com" className="navbar__cta"><span className="dot-live" />Hire Me</a>
       </div>
       <button className={`hamburger ${menuOpen ? "active" : ""}`} onClick={() => setMenuOpen(!menuOpen)}>
@@ -510,6 +511,44 @@ function Footer() {
   );
 }
 
+const blogPosts = [
+ { slug:"storytelling-in-digital-media", title:"The Power of Storytelling in Digital Media", category:"Digital Media", date:"Coming Soon", excerpt:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Explore how stories shape the way audiences connect with digital content.", body:["Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.","Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.","Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum."] },
+ { slug:"behind-the-scenes-production", title:"Behind the Scenes of a Production Workflow", category:"Production", date:"Coming Soon", excerpt:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. A placeholder article about planning, production, and post-production.", body:["Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.","Sed posuere consectetur est at lobortis. Donec ullamcorper nulla non metus auctor fringilla. Praesent commodo cursus magna, vel scelerisque nisl consectetur et.","Aenean lacinia bibendum nulla sed consectetur. Maecenas faucibus mollis interdum."] },
+ { slug:"building-a-digital-presence", title:"Building a Consistent Digital Presence", category:"Social Media", date:"Coming Soon", excerpt:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder thoughts on content strategy, consistency, and audience engagement.", body:["Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur blandit tempus porttitor. Nullam quis risus eget urna mollis ornare vel eu leo.","Maecenas sed diam eget risus varius blandit sit amet non magna. Vestibulum id ligula porta felis euismod semper.","Morbi leo risus, porta ac consectetur ac, vestibulum at eros."] }
+];
+
+function BlogCard({ post, onRead }) {
+ return <article className="blog-card"><div className="blog-card-top"><span>{post.category}</span><span>{post.date}</span></div><h3>{post.title}</h3><p>{post.excerpt}</p><button className="blog-read" onClick={()=>onRead(post.slug)}>Read More <span>↗</span></button></article>;
+}
+
+function BlogsSection({ onRead, onAll }) {
+ const [ref,inView]=useInView(0.1);
+ return <section className={`section blogs-section ${inView?"vis":""}`} id="blogs" ref={ref}>
+  <div className="sec-label">05 — Journal</div>
+  <div className="blogs-heading"><h2 className="sec-title">Ideas & <span className="acc">Perspectives</span></h2><button className="btn btn--ghost" onClick={onAll}>View All Blogs ↗</button></div>
+  <div className="blogs-grid">{blogPosts.map(post=><BlogCard key={post.slug} post={post} onRead={onRead}/>)}</div>
+ </section>;
+}
+
+function BlogsPage({ onRead, onBack }) {
+ useEffect(()=>{window.scrollTo(0,0);},[]);
+ return <div className="app blog-page"><header className="parvaz-nav"><button onClick={onBack}>← Back to Portfolio</button><SignLogo size={40}/></header><main className="blog-page-content">
+  <div className="sec-label">Journal / Articles</div><h1>Blogs & <span className="acc">Insights</span></h1><p className="blog-page-intro">Thoughts, experiences, and perspectives on media, production, and digital storytelling.</p>
+  <div className="blogs-grid">{blogPosts.map(post=><BlogCard key={post.slug} post={post} onRead={onRead}/>)}</div>
+ </main></div>;
+}
+
+function BlogArticlePage({ post, onBack }) {
+ useEffect(()=>{window.scrollTo(0,0);},[post?.slug]);
+ if(!post)return null;
+ return <div className="app blog-page"><header className="parvaz-nav"><button onClick={onBack}>← Back to Blogs</button><SignLogo size={40}/></header><main className="blog-article">
+  <div className="sec-label">{post.category} / Article</div><div className="blog-article-meta">{post.date} · 5 min read</div><h1>{post.title}</h1><p className="blog-article-lead">{post.excerpt}</p>
+  <div className="blog-article-rule"/>
+  <div className="blog-article-body">{post.body.map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div>
+  <button className="btn btn--ghost" onClick={onBack}>← All Blogs</button>
+ </main></div>;
+}
+
 function ParvazProjectPage({ onBack }) {
  useEffect(() => { window.scrollTo(0,0); }, []);
  return <div className="app parvaz-page">
@@ -527,23 +566,14 @@ function ParvazProjectPage({ onBack }) {
 }
 
 export default function App() {
- const [parvazOpen,setParvazOpen]=useState(window.location.pathname==="/projects/parvaz-foundation");
- useEffect(()=>{const pop=()=>setParvazOpen(window.location.pathname==="/projects/parvaz-foundation");window.addEventListener("popstate",pop);return()=>window.removeEventListener("popstate",pop);},[]);
- const openParvaz=()=>{window.history.pushState({},"","/projects/parvaz-foundation");setParvazOpen(true);window.scrollTo(0,0);};
- const backPortfolio=()=>{window.history.pushState({},"","/");setParvazOpen(false);window.scrollTo(0,0);};
- if(parvazOpen)return <ParvazProjectPage onBack={backPortfolio}/>;
- return (
-    <div className="app">
-      <Navbar />
-      <Hero />
-      <Stats />
-      <About />
-      <Skills />
-      <Experience />
-      <Projects onOpenProject={openParvaz} />
-      <Education />
-      <Contact />
-      <Footer />
-    </div>
-  );
+ const [route,setRoute]=useState(window.location.pathname);
+ useEffect(()=>{const pop=()=>setRoute(window.location.pathname);window.addEventListener("popstate",pop);return()=>window.removeEventListener("popstate",pop);},[]);
+ const navigate=(path)=>{window.history.pushState({}, "", path);setRoute(path);window.scrollTo(0,0);};
+ const backPortfolio=()=>navigate("/");
+ const openBlogs=()=>navigate("/blogs");
+ const openArticle=(slug)=>navigate("/blogs/"+slug);
+ if(route==="/projects/parvaz-foundation")return <ParvazProjectPage onBack={backPortfolio}/>;
+ if(route==="/blogs")return <BlogsPage onRead={openArticle} onBack={backPortfolio}/>;
+ if(route.startsWith("/blogs/"))return <BlogArticlePage post={blogPosts.find(p=>route==="/blogs/"+p.slug)} onBack={openBlogs}/>;
+ return <div className="app"><Navbar onOpenBlogs={openBlogs}/><Hero/><Stats/><About/><Skills/><Experience/><Projects onOpenProject={()=>navigate("/projects/parvaz-foundation")}/><BlogsSection onRead={openArticle} onAll={openBlogs}/><Education/><Contact/><Footer/></div>;
 }
