@@ -505,7 +505,7 @@ function Footer() {
             </Fragment>
           ))}
         </div>
-        <p className="footer-copy">© {new Date().getFullYear()} Khawaja MR · All rights reserved</p>
+        <p className="footer-copy">© 2026 Khawaja MR · All rights reserved · Made by Nouvix.ai</p>
       </div>
     </footer>
   );
