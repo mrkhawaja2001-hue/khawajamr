@@ -534,7 +534,7 @@ function BlogsPage({ onRead, onBack }) {
  return <div className="app blog-page"><Navbar onNavigateSection={(id) => window.dispatchEvent(new CustomEvent("portfolio:navigate-section", { detail: id }))} /><main className="blog-page-content">
   <div className="sec-label">Journal / Articles</div><h1>Blogs & <span className="acc">Insights</span></h1><p className="blog-page-intro">Thoughts, experiences, and perspectives on media, production, and digital storytelling.</p>
   <div className="blogs-grid">{blogPosts.map(post=><BlogCard key={post.slug} post={post} onRead={onRead}/>)}</div>
- </main></div>;
+ </main><Footer/></div>;
 }
 
 function BlogArticlePage({ post, onBack }) {
