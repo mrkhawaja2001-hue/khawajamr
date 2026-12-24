@@ -301,7 +301,8 @@ function Experience() {
               <div className="tl-header">
                 <div>
                   <h3 className="tl-role">{e.role}</h3>
-                  <div className="tl-co">{e.company}</div>
+                  <div className="tl-co">{e.company}{e.employmentType && ` · ${e.employmentType}`}</div>
+                  {e.location && <div className="tl-period">{e.location}</div>}
                 </div>
                 <div className="tl-meta">
                   {e.current && <span className="live-badge"><span className="live-pulse" />Live</span>}
