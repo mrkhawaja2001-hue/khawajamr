@@ -518,13 +518,7 @@ function Footer() {
   );
 }
 
-const parvazPost = {
-  slug: "tariq-khattak-the-parvaz-foundation",
-  title: "Tariq Khattak | The Parvaz Foundation",
-  category: "Digital Storytelling",
-  date: "24 Dec 2026",
-  readTime: "2 min read",
-  excerpt: "Tariq Khattak was different. The Parvaz Foundation was different. And so was the way their story needed to be told.",
+const parvazProject = {
   lead: <>Tariq Khattak was different.<br/>The Parvaz Foundation was different.<br/>And so was the way their story needed to be told.</>,
   body: [
     "At the heart of Parvaz lies a simple yet powerful belief that Pakistan does not lack talent. It lacks leadership equal to its talent.",
@@ -559,7 +553,6 @@ const parvazPost = {
 };
 
 const blogPosts = [
- parvazPost,
  { slug:"storytelling-in-digital-media", title:"The Power of Storytelling in Digital Media", category:"Digital Media", date:"Coming Soon", excerpt:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Explore how stories shape the way audiences connect with digital content.", body:["Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.","Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.","Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum."] },
  { slug:"behind-the-scenes-production", title:"Behind the Scenes of a Production Workflow", category:"Production", date:"Coming Soon", excerpt:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. A placeholder article about planning, production, and post-production.", body:["Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.","Sed posuere consectetur est at lobortis. Donec ullamcorper nulla non metus auctor fringilla. Praesent commodo cursus magna, vel scelerisque nisl consectetur et.","Aenean lacinia bibendum nulla sed consectetur. Maecenas faucibus mollis interdum."] },
  { slug:"building-a-digital-presence", title:"Building a Consistent Digital Presence", category:"Social Media", date:"Coming Soon", excerpt:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder thoughts on content strategy, consistency, and audience engagement.", body:["Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur blandit tempus porttitor. Nullam quis risus eget urna mollis ornare vel eu leo.","Maecenas sed diam eget risus varius blandit sit amet non magna. Vestibulum id ligula porta felis euismod semper.","Morbi leo risus, porta ac consectetur ac, vestibulum at eros."] }
@@ -590,31 +583,35 @@ function BlogArticlePage({ post, onBack }) {
  useEffect(()=>{window.scrollTo(0,0);},[post?.slug]);
  if(!post)return null;
  return <div className="app blog-page"><Navbar onNavigateSection={(id) => window.dispatchEvent(new CustomEvent("portfolio:navigate-section", { detail: id }))} /><main className="blog-article">
-  <div className="sec-label">{post.category} / Article</div><div className="blog-article-meta">{post.date} · {post.readTime || "5 min read"}</div><h1>{post.title}</h1><p className="blog-article-lead">{post.lead || post.excerpt}</p>
+  <div className="sec-label">{post.category} / Article</div><div className="blog-article-meta">{post.date} · 5 min read</div><h1>{post.title}</h1><p className="blog-article-lead">{post.excerpt}</p>
   <div className="blog-article-rule"/>
-  <div className="blog-article-body">
-   {post.body.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
-   {post.role && <><h2>My role encompassed</h2><ul>{post.role.map(item=><li key={item}>{item}</li>)}</ul></>}
-   {post.closing && <p>{post.closing}</p>}
-   {post.skills && <><h2>Suggested Skills</h2><ul>{post.skills.map(skill=><li key={skill}>{skill}</li>)}</ul></>}
-   {post.videos && <><h2>Selected Videos</h2><div className="blog-video-links">{post.videos.map((url,i)=><a key={url} className="btn btn--ghost" href={url} target="_blank" rel="noopener noreferrer">Watch video {i+1} on YouTube ↗</a>)}</div></>}
-  </div>
+  <div className="blog-article-body">{post.body.map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div>
   <button className="btn btn--ghost" onClick={onBack}>← All Blogs</button>
  </main><Footer/></div>;
 }
 
-function ParvazProjectPage({ onBack, onRead }) {
+function ParvazProjectPage({ onBack }) {
  useEffect(() => { window.scrollTo(0,0); }, []);
  return <div className="app parvaz-page">
   <Navbar onNavigateSection={(id) => window.dispatchEvent(new CustomEvent("portfolio:navigate-section", { detail: id }))} />
   <main className="parvaz-content">
    <div className="sec-label">Selected Project / Social Media Campaign</div><p className="parvaz-kicker">PROJECT 01</p>
    <h1>Tariq Khattak | <span className="acc">The Parvaz Foundation</span></h1>
-   <p className="parvaz-intro">{parvazPost.excerpt}</p>
+   <p className="parvaz-intro">{parvazProject.lead}</p>
    <div className="parvaz-rule"/>
    <div className="parvaz-columns"><div><div className="parvaz-label">Project Focus</div><h2>Social Media<br/><span className="acc">Campaign</span></h2></div>
     <div><div className="parvaz-label">My Contributions</div>{["Videography","Campaign Planning","Search Engine Optimization (SEO)","Pre-Production","Post-Production"].map((v,i)=><div className="parvaz-service" key={v}><span>0{i+1}</span>{v}</div>)}</div></div>
-   <section className="parvaz-copy"><div className="parvaz-label">About the Project</div><p>{parvazPost.body[0]}</p><p>{parvazPost.body[1]}</p><p>{parvazPost.body[2]}</p><button className="btn btn--ghost" onClick={()=>onRead(parvazPost.slug)}>Read the Full Article ↗</button></section>
+   <section className="parvaz-copy">
+    <h2 className="parvaz-label">About the Project</h2>
+    {parvazProject.body.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
+    <h2 className="parvaz-label parvaz-subheading">My role encompassed</h2>
+    <ul className="parvaz-role">{parvazProject.role.map(item=><li key={item}>{item}</li>)}</ul>
+    <p>{parvazProject.closing}</p>
+    <h2 className="parvaz-label parvaz-subheading">Suggested Skills</h2>
+    <div className="sw-tags">{parvazProject.skills.map(skill=><span className="sw-tag" key={skill}>{skill}</span>)}</div>
+    <h2 className="parvaz-label parvaz-subheading">Selected Videos</h2>
+    <div className="parvaz-video-links">{parvazProject.videos.map((url,i)=><a key={url} className="btn btn--ghost" href={url} target="_blank" rel="noopener noreferrer">Watch video {i+1} on YouTube ↗</a>)}</div>
+   </section>
    <button className="btn btn--primary" onClick={onBack}>Back to All Projects ↗</button>
   </main><Footer/></div>;
 }
@@ -631,7 +628,13 @@ export default function App() {
  };
  useEffect(()=>{const handler=(event)=>navigateHomeToSection(event.detail);window.addEventListener("portfolio:navigate-section",handler);return()=>window.removeEventListener("portfolio:navigate-section",handler);},[route]);
  const openArticle=(slug)=>navigate("/blogs/"+slug);
- if(route==="/projects/parvaz-foundation")return <ParvazProjectPage onBack={backPortfolio} onRead={openArticle}/>;
+ useEffect(()=>{
+  if(route==="/blogs/tariq-khattak-the-parvaz-foundation"){
+   window.history.replaceState({}, "", "/projects/parvaz-foundation");
+   setRoute("/projects/parvaz-foundation");
+  }
+ },[route]);
+ if(route==="/projects/parvaz-foundation" || route==="/blogs/tariq-khattak-the-parvaz-foundation")return <ParvazProjectPage onBack={()=>navigateHomeToSection("projects")}/>;
  if(route==="/blogs")return <BlogsPage onRead={openArticle} onBack={backPortfolio}/>;
  if(route.startsWith("/blogs/"))return <BlogArticlePage post={blogPosts.find(p=>route==="/blogs/"+p.slug)} onBack={openBlogs}/>;
  return <div className="app"><Navbar/><Hero/><Stats/><About/><Skills/><Experience/><Projects onOpenProject={navigate}/><BlogsSection onRead={openArticle} onAll={openBlogs}/><Education/><Contact/><Footer/></div>;
