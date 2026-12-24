@@ -66,6 +66,20 @@ export const data = {
 
   experience: [
     {
+      role: "Creative Producer",
+      company: "Cadré Studio",
+      employmentType: "Full-time",
+      location: "Pakistan · Hybrid",
+      period: "Jan 2025 – Present",
+      current: true,
+      highlights: [
+        "Spearhead media operations from pre-production conceptualization and professional lighting/shooting to advanced post-production delivery.",
+        "Plan, execute, and manage cross-platform social media strategies to elevate brand visibility and audience engagement.",
+        "Handle hands-on creative execution including multi-cam videography, commercial photography, and color grading.",
+        "Drive creative direction, client alignment, and day-to-day operational workflows as a core partner at Cadré Studio.",
+      ],
+    },
+    {
       role: "Media Producer",
       company: "Katana Agency",
       period: "Mar 2026 – Oct 2026",
