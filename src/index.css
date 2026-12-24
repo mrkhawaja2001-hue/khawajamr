@@ -460,3 +460,10 @@ a.proj-card { text-decoration: none; color: inherit; cursor: pointer; }
     padding-right: 24px;
   }
 }
+
+/* Article sections and related video links */
+.blog-article-body h2 { color: var(--txt); font-size: 22px; line-height: 1.4; margin: 36px 0 12px; }
+.blog-article-body strong { color: var(--txt); }
+.blog-article-body ul { padding-left: 1.4em; margin: 0 0 26px; }
+.blog-article-body li { margin-bottom: 8px; }
+.blog-video-links { display: flex; flex-wrap: wrap; gap: 12px; }
