@@ -600,15 +600,13 @@ function ParvazProjectPage({ onBack }) {
    <p className="parvaz-intro">{parvazProject.lead}</p>
    <div className="parvaz-rule"/>
    <div className="parvaz-columns"><div><div className="parvaz-label">Project Focus</div><h2>Social Media<br/><span className="acc">Campaign</span></h2></div>
-    <div><div className="parvaz-label">My Contributions</div>{["Videography","Campaign Planning","Search Engine Optimization (SEO)","Pre-Production","Post-Production"].map((v,i)=><div className="parvaz-service" key={v}><span>0{i+1}</span>{v}</div>)}</div></div>
+    <div><div className="parvaz-label">My Contributions</div>{[...new Set(["Videography","Campaign Planning","Search Engine Optimization (SEO)","Pre-Production","Post-Production",...parvazProject.skills])].map((v,i)=><div className="parvaz-service" key={v}><span>{String(i+1).padStart(2,"0")}</span>{v}</div>)}</div></div>
    <section className="parvaz-copy">
     <h2 className="parvaz-label">About the Project</h2>
     {parvazProject.body.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
     <h2 className="parvaz-label parvaz-subheading">My role encompassed</h2>
     <ul className="parvaz-role">{parvazProject.role.map(item=><li key={item}>{item}</li>)}</ul>
     <p>{parvazProject.closing}</p>
-    <h2 className="parvaz-label parvaz-subheading">Suggested Skills</h2>
-    <div className="sw-tags">{parvazProject.skills.map(skill=><span className="sw-tag" key={skill}>{skill}</span>)}</div>
     <h2 className="parvaz-label parvaz-subheading">Selected Videos</h2>
     <div className="parvaz-video-links">{parvazProject.videos.map((url,i)=><a key={url} className="btn btn--ghost" href={url} target="_blank" rel="noopener noreferrer">Watch video {i+1} on YouTube ↗</a>)}</div>
    </section>
