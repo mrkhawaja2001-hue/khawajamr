@@ -597,19 +597,49 @@ function ParvazProjectPage({ onBack }) {
   <Navbar onNavigateSection={(id) => window.dispatchEvent(new CustomEvent("portfolio:navigate-section", { detail: id }))} />
   <main className="parvaz-content">
    <div className="sec-label">Selected Project / Social Media Campaign</div><p className="parvaz-kicker">PROJECT 01</p>
-   <h1>Tariq Khattak | <span className="acc">The Parvaz Foundation</span></h1>
+   <h1 className="parvaz-title">Tariq Khattak <span className="acc">The Parvaz Foundation</span></h1>
    <p className="parvaz-intro">{parvazProject.lead}</p>
    <div className="parvaz-rule"/>
-   <div className="parvaz-columns"><div><div className="parvaz-label">Project Focus</div><h2>Social Media<br/><span className="acc">Campaign</span></h2></div>
-    <div><div className="parvaz-label">My Contributions</div>{[...new Set(["Videography","Campaign Planning","Search Engine Optimization (SEO)","Pre-Production","Post-Production",...parvazProject.skills])].map((v,i)=><div className="parvaz-service" key={v}><span>{String(i+1).padStart(2,"0")}</span>{v}</div>)}</div></div>
-   <section className="parvaz-copy">
-    <h2 className="parvaz-label">About the Project</h2>
-    {parvazProject.body.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
-    <h2 className="parvaz-label parvaz-subheading">My role encompassed</h2>
+   <div className="parvaz-columns">
+    <div className="parvaz-overview">
+     <div className="parvaz-label">Project Focus</div><h2>Social Media<br/><span className="acc">Campaign</span></h2>
+     <section className="parvaz-copy parvaz-overview-copy">
+      <h2 className="parvaz-label">About the Project</h2>
+      {parvazProject.body.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
+     </section>
+     <section className="parvaz-featured">
+      <h2 className="parvaz-label">Featured</h2>
+      <div className="parvaz-video-grid">
+       {parvazProject.videos.map((url,i)=>{
+        const videoId=new URL(url).pathname.slice(1);
+        return <div className="parvaz-video" key={url}>
+         <iframe src={`https://www.youtube-nocookie.com/embed/${videoId}`} title={`Parvaz project video ${i+1}`} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen; web-share" allowFullScreen />
+         <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Watch Parvaz project video ${i+1} on YouTube`}>Watch on YouTube ↗</a>
+        </div>;
+       })}
+      </div>
+     </section>
+    </div>
+    <div>
+     <div className="parvaz-label">My Contributions</div>
+     {[...new Set(["Videography","Campaign Planning","Search Engine Optimization (SEO)","Pre-Production","Post-Production",...parvazProject.skills])].map((v,i)=><div className="parvaz-service" key={v}><span>{String(i+1).padStart(2,"0")}</span>{v}</div>)}
+    </div>
+   </div>
+   <section className="parvaz-copy parvaz-details">
+    <h2 className="parvaz-label">My role encompassed</h2>
     <ul className="parvaz-role">{parvazProject.role.map(item=><li key={item}>{item}</li>)}</ul>
     <p>{parvazProject.closing}</p>
-    <h2 className="parvaz-label parvaz-subheading">Selected Videos</h2>
-    <div className="parvaz-video-links">{parvazProject.videos.map((url,i)=><a key={url} className="btn btn--ghost" href={url} target="_blank" rel="noopener noreferrer">Watch video {i+1} on YouTube ↗</a>)}</div>
+    <div className="parvaz-background">
+     <section>
+      <h2 className="parvaz-label">About Tariq Khattak</h2>
+      <p>Engr. Tariq Khattak is the Founder and CEO of the Parvaz Leadership &amp; Growth Foundation. Through Parvaz, he champions values-based leadership that seeks to strengthen Pakistan’s people, institutions and communities.</p>
+     </section>
+     <section>
+      <h2 className="parvaz-label">About The Parvaz Foundation</h2>
+      <p>Founded in 2022 in Islamabad, the Parvaz Leadership &amp; Growth Foundation is a not-for-profit institution dedicated to developing values-based leaders. Its work is guided by the 1° Shift philosophy: small, deliberate changes sustained over time can transform individuals, institutions and society.</p>
+      <p>The foundation is rooted in seven values: Amanah, Ihsan, Khudi, Ilm, Khidmat, Shuja'at and Istiqamah. Its work spans leadership development, community engagement, governance and national futures.</p>
+     </section>
+    </div>
    </section>
    <button className="btn btn--primary" onClick={onBack}>Back to All Projects ↗</button>
   </main><Footer/></div>;

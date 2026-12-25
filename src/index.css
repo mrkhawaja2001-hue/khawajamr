@@ -467,4 +467,25 @@ a.proj-card { text-decoration: none; color: inherit; cursor: pointer; }
 .parvaz-copy .parvaz-subheading { margin-top: 36px; }
 .parvaz-role { padding-left: 1.4em; margin: 0 0 24px; }
 .parvaz-role li { margin-bottom: 8px; }
-.parvaz-video-links { display: flex; flex-wrap: wrap; gap: 12px; }
+/* Parvaz case study layout */
+.parvaz-content .parvaz-title { font-size: clamp(36px, 7.5vw, 104px); }
+.parvaz-title .acc { display: block; }
+.parvaz-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.parvaz-overview-copy { margin: 34px 0 28px; }
+.parvaz-columns h2.parvaz-label { font-size: 11px; line-height: 1.5; letter-spacing: .15em; }
+.parvaz-featured { margin-top: 28px; }
+.parvaz-video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.parvaz-video { min-width: 0; }
+.parvaz-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--bdr); border-radius: 8px; background: #000; }
+.parvaz-video a { display: inline-block; margin-top: 7px; font-size: 12px; font-weight: 600; color: var(--p); text-decoration: none; }
+.parvaz-video a:hover, .parvaz-video a:focus-visible { text-decoration: underline; }
+.parvaz-details { margin-top: 56px; }
+.parvaz-background { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 70px; margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--bdr); }
+@media (max-width: 900px) {
+  .parvaz-columns, .parvaz-background { grid-template-columns: 1fr; gap: 36px; }
+}
+@media (max-width: 520px) {
+  .parvaz-video-grid { grid-template-columns: 1fr; }
+  .parvaz-content .parvaz-title { font-size: clamp(34px, 8vw, 44px); }
+  .parvaz-details { margin-top: 36px; }
+}
