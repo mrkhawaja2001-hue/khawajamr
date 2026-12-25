@@ -54,6 +54,12 @@ function Typewriter({ words }) {
   return <span className="typer">{text}<span className="cursor">|</span></span>;
 }
 
+function handleLogoClick(event) {
+  if (window.location.pathname !== "/" || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 function SignLogo({ size = 48 }) {
   return (
     <img
@@ -139,9 +145,9 @@ function Navbar({ onNavigateSection }) {
   const go = id => { if (onNavigateSection) onNavigateSection(id.toLowerCase()); else document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: "smooth" }); setMenuOpen(false); };
   return (
     <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
-      <div className="navbar__logo" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+      <a className="navbar__logo" href="/" aria-label="Khawaja MR home" onClick={handleLogoClick}>
         <SignLogo size={scrolled ? 36 : 44} />
-      </div>
+      </a>
       <div className={`navbar__links ${menuOpen ? "open" : ""}`}>
         {links.map(l => <button key={l} className="navbar__link" onClick={() => go(l)}>{l}</button>)}
         <a href="mailto:khawaja.mr@hotmail.com" className="navbar__cta"><span className="dot-live" />Hire Me</a>
@@ -500,9 +506,9 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="footer-inner">
-        <div className="footer-logo" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+        <a className="footer-logo" href="/" aria-label="Khawaja MR home" onClick={handleLogoClick}>
           <SignLogo size={56} />
-        </div>
+        </a>
         <p className="footer-name">Khawaja Mutti-ur-Rehman</p>
         <p className="footer-role">Media Producer & Digital Content Specialist · Rawalpindi, Pakistan</p>
         <div className="footer-contacts">
