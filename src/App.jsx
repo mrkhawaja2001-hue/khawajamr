@@ -647,7 +647,7 @@ const projectPages = {
    <p>Established in 2009, Riphah FM 102.2 is the official campus radio station of Riphah International University. Guided by its motto, “Education with commitment, Information with truth, Entertainment with ethics,” the station combines learning, creativity and community engagement through programming on academics, culture, health and social issues.</p>
    <p>It also provides students with hands-on media training, helping them develop practical production skills and become confident, responsible communicators.</p>
   </section>,
-  singleBackground: true,
+  backgroundInSidebar: true,
  },
 };
 
@@ -687,14 +687,15 @@ function ProjectPage({ project, onBack }) {
     <div>
      <div className="parvaz-label">My Contributions</div>
      {project.contributions.map((v,i)=><div className="parvaz-service" key={v}><span>{String(i+1).padStart(2,"0")}</span>{v}</div>)}
+     {project.backgroundInSidebar && <div className="parvaz-copy parvaz-sidebar-background">{project.background}</div>}
     </div>
    </div>
-   <section className="parvaz-copy parvaz-details">
+   {!project.backgroundInSidebar && <section className="parvaz-copy parvaz-details">
     {project.role && <><h2 className="parvaz-label">My role encompassed</h2><ul className="parvaz-role">{project.role.map(item=><li key={item}>{item}</li>)}</ul></>}
     {project.closing && <p>{project.closing}</p>}
-    <div className={`parvaz-background${project.singleBackground ? " parvaz-background--single" : ""}`}>{project.background}</div>
-   </section>
-   <button className="btn btn--primary" onClick={onBack}>Back to All Projects ↗</button>
+    <div className="parvaz-background">{project.background}</div>
+   </section>}
+   <button className={`btn btn--primary${project.backgroundInSidebar ? " parvaz-project-back" : ""}`} onClick={onBack}>Back to All Projects ↗</button>
   </main><Footer/></div>;
 }
 
