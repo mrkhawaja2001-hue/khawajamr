@@ -623,9 +623,14 @@ const projectPages = {
   mediaName: "Green Pakistan",
   lead: <>A Riphah FM 102.2 initiative.<br/>Using media to inspire a greener, healthier Pakistan.</>,
   body: [
-   "Green Pakistan was conceived as a platform where environmental issues could be discussed in ways that were accessible, engaging and relevant to everyday life. An initiative of Riphah FM 102.2, the campaign brought climate change, environmental conservation and sustainable living into the spotlight through expert conversations, informative segments and stories of positive action.",
-   "The project explored issues ranging from deforestation and pollution to waste management and renewable energy, with an emphasis on connecting local environmental challenges to the wider conversation about sustainability. Its purpose was not simply to inform audiences, but to encourage communities and young people to play an active role in protecting the environment.",
-   "My work involved bringing the concept to life across the entire production process, shaping the show's format and visual identity, creating the on-screen graphics, overseeing production and editing, and managing its social media presence. The creative challenge was to make complex environmental topics approachable while maintaining a coherent identity across episodes and digital platforms.",
+   "Green Pakistan is an environmental awareness initiative by Riphah FM 102.2 that uses expert discussions, informative segments and storytelling to address climate change, conservation and sustainable living. The campaign explores issues such as deforestation, pollution, waste management and renewable energy, encouraging communities and young people to take meaningful action towards a greener Pakistan.",
+  ],
+  role: [
+   "Developing the show's concept, format and creative direction.",
+   "Planning and managing the complete pre-production and recording workflow.",
+   "Designing the show's visual identity, background graphics and supporting visual assets.",
+   "Handling production, video editing and post-production from recording to final delivery.",
+   "Creating social media content and managing the campaign's digital presence and publishing.",
   ],
   contributions: [
    "Show Concept & Format Development",
@@ -642,12 +647,11 @@ const projectPages = {
    "https://youtu.be/1zUSyqLz-mg?si=_vxtSCT2mrvH-RxW",
    "https://youtu.be/voQ7brhu1SA?si=dl6vmkhM4hZH1ntz",
   ],
-  background: <section>
+  background: <section style={{gridColumn:"1 / -1"}}>
    <h2 className="parvaz-label">About Riphah FM 102.2</h2>
    <p>Established in 2009, Riphah FM 102.2 is the official campus radio station of Riphah International University. Guided by its motto, “Education with commitment, Information with truth, Entertainment with ethics,” the station combines learning, creativity and community engagement through programming on academics, culture, health and social issues.</p>
    <p>It also provides students with hands-on media training, helping them develop practical production skills and become confident, responsible communicators.</p>
   </section>,
-  backgroundInSidebar: true,
  },
 };
 
