@@ -490,4 +490,5 @@ a.proj-card { text-decoration: none; color: inherit; cursor: pointer; }
   .parvaz-details { margin-top: 36px; }
 }
 
-.parvaz-background--single { grid-template-columns: minmax(0, 1fr); }
+.parvaz-sidebar-background { margin: 36px 0 0; }
+.parvaz-project-back { margin-top: 48px; }
