@@ -653,7 +653,54 @@ const projectPages = {
    <p>It also provides students with hands-on media training, helping them develop practical production skills and become confident, responsible communicators.</p>
   </section>,
  },
+ "/projects/fall-of-dhaka": {
+  number: "03",
+  title: "Fall of",
+  accentTitle: "Dhaka",
+  category: "Documentary",
+  focus: "Historical",
+  accentFocus: "Documentary",
+  mediaName: "Fall of Dhaka",
+  lead: <>A university documentary project.<br/>Exploring a defining chapter in South Asian history through research and narration.</>,
+  body: [
+   "Fall of Dhaka is a university documentary project exploring the historical context of the 1971 separation of East Pakistan and the emergence of Bangladesh. It combines research, scripting and narration to present a complex chapter of South Asian history in an accessible academic format.",
+  ],
+  contributions: [
+   "Voice-Over & Narration",
+   "Scriptwriting",
+   "Research & Data Collection",
+   "Video Editing Practice",
+  ],
+  role: [
+   "Serving as the primary voice-over artist, delivering the documentary's narration with a clear and appropriate tone.",
+   "Contributing to the script and helping structure the historical narrative.",
+   "Researching relevant historical information and gathering data to support the documentary.",
+   "Practising video editing and gaining practical experience in assembling documentary content.",
+  ],
+  driveVideo: {
+   url: "https://drive.google.com/file/d/1bUTal6YHx4E-i-4ZaJ2tgKku8yz8Olxf/view",
+   embedUrl: "https://drive.google.com/file/d/1bUTal6YHx4E-i-4ZaJ2tgKku8yz8Olxf/preview",
+   thumbnail: "/fall-of-dhaka.webp",
+   title: "Fall of Dhaka",
+  },
+  background: <section style={{gridColumn:"1 / -1"}}>
+   <h2 className="parvaz-label">About the University Project</h2>
+   <p>Created as part of a university assignment, the documentary was an opportunity to apply academic learning to documentary production, with a particular emphasis on voice-over, research, scripting and practical editing experience.</p>
+  </section>,
+ },
 };
+
+function FeaturedDriveVideo({ video }) {
+ const [showPlayer,setShowPlayer]=useState(false);
+ return <div className="parvaz-video parvaz-drive-video">
+  {showPlayer ? <iframe src={video.embedUrl} title={video.title + " documentary"} allow="fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /> :
+   <button type="button" className="parvaz-video-poster" aria-label={`Play ${video.title} documentary`} onClick={()=>setShowPlayer(true)}>
+    <img src={video.thumbnail} alt={video.title + " documentary thumbnail"} loading="lazy" width="1672" height="941"/>
+    <span className="parvaz-play-icon" aria-hidden="true">▶</span>
+   </button>}
+  <a href={video.url} target="_blank" rel="noopener noreferrer">Watch on Google Drive ↗</a>
+ </div>;
+}
 
 function ProjectPage({ project, onBack }) {
  useEffect(() => { window.scrollTo(0,0); }, [project.number]);
@@ -673,7 +720,7 @@ function ProjectPage({ project, onBack }) {
      </section>
      <section className="parvaz-featured">
       <h2 className="parvaz-label">Featured</h2>
-      <div className="parvaz-video-grid">
+      {project.driveVideo ? <FeaturedDriveVideo key={project.driveVideo.url} video={project.driveVideo}/> : <div className="parvaz-video-grid">
        {project.videos.map((url,i)=>{
         const parsed=new URL(url);
         const playlistId=parsed.searchParams.get("list");
@@ -685,7 +732,7 @@ function ProjectPage({ project, onBack }) {
          <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${title} on YouTube`}>{playlistId ? "Watch full playlist on YouTube ↗" : "Watch on YouTube ↗"}</a>
         </div>;
        })}
-      </div>
+      </div>}
      </section>
     </div>
     <div>

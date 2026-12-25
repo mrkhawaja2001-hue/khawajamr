@@ -131,7 +131,7 @@ export const data = {
     { name: "Beyond Borders", category: "Digital Media Campaign", type: "social" },
     { name: "Seminar – Media, Morality & Maqasid-al-Shariah", category: "Seminar Organization", type: "event", url: "https://www.facebook.com/rimsriphahmedia/posts/a-seminar-on-media-morality-maqasid-al-shariah-held-at-riphah-international-univ/667392025792805/" },
     { name: "Whispering Pines", category: "Documentary", type: "film", url: "https://www.youtube.com/watch?v=voQ7brhu1SA" },
-    { name: "Fall of Dhaka", category: "Documentary", type: "film", url: "https://drive.google.com/file/d/1bUTal6YHx4E-i-4ZaJ2tgKku8yz8Olxf/view" },
+    { name: "Fall of Dhaka", category: "Documentary", type: "film", route: "/projects/fall-of-dhaka" },
     { name: "Green Pakistan Campaign", category: "Digital Media Campaign", type: "social", route: "/projects/green-pakistan-campaign" },
     { name: "Tariq Khattak | The Parvaz Foundation", route: "/projects/parvaz-foundation", category: "Social Media Campaign", type: "social", description: "Videography, planning, SEO, and pre- and post-production" },
   ],
